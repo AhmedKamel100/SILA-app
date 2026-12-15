@@ -486,7 +486,7 @@
     button.textContent = ar ? 'English' : 'العربية';
     button.lang = ar ? 'en' : 'ar';
     document.querySelectorAll('img[data-shot]').forEach(img => {
-      img.src = `screens/${lang}_${img.dataset.shot}.webp?v=2`;   // bump v when a screen changes: browsers keep the old file 10 min
+      img.src = `screens/${lang}_${img.dataset.shot}.webp?v=3`;   // bump v when a screen changes: browsers keep the old file 10 min
       img.alt = ar ? 'شاشة من صِلَة' : 'A SILA screen';
     });
     // The sun rises on the reading side: right in Arabic, left in English.
