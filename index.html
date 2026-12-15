@@ -84,7 +84,7 @@
   .sky-arc .stop { fill: currentColor; fill-opacity: .35; }
   .sky-arc .sunball { fill: #FFE3A0; filter: drop-shadow(0 0 28px rgba(255, 214, 130, .95)); }
   .sky-arc .moon { fill: #F4F1E6; }
-  .mosque { position: absolute; bottom: 0; inset-inline: 0; width: 100%; height: 19vh; min-height: 110px; fill: var(--ground, rgba(20,20,40,.55)); pointer-events: none; }
+  .mosque { position: absolute; bottom: 0; inset-inline: 0; width: 100%; height: 24vh; min-height: 140px; overflow: visible; fill: var(--ground, rgba(20,20,40,.55)); pointer-events: none; }
   .stage-grid { position: relative; z-index: 2; height: 100%; display: grid; grid-template-columns: 1fr auto; gap: clamp(24px, 6vw, 96px); align-items: center; padding-top: 56px; }
   .phone-wrap { width: clamp(200px, calc((100svh - 150px) * .46), 330px); }
   .copy-stack { position: relative; min-height: 360px; }
@@ -217,8 +217,12 @@
         <circle class="moon" id="moon" r="20" cx="900" cy="140" opacity="0"/>
         <circle class="sunball" id="sun" r="24" cx="40" cy="400"/>
       </svg>
-      <svg class="mosque" viewBox="0 0 1440 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-        <path d="M0 300V250h300v-40h18v-120l9-30 9 30v120h18v40h96v-50c0-55 45-95 110-110 0-14 5-22 12-26 2-8 4-14 6-18 2 4 4 10 6 18 7 4 12 12 12 26 65 15 110 55 110 110v50h70v-38c0-30 25-52 60-58 35 6 60 28 60 58v38h96v-40h18v-120l9-30 9 30v120h18v40h298v50z"/>
+      <svg class="mosque" viewBox="0 0 1440 300" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+        <rect x="-6000" y="268" width="13440" height="400"/>
+        <path d="M560 270V200h320v70z M600 200C600 128 660 90 720 82C780 90 840 128 840 200z M716 84V56h8v28z
+                 M480 270v-40h120v40z M840 270v-40h120v40z M492 230C492 196 514 176 540 172C566 176 588 196 588 230z M852 230C852 196 874 176 900 172C926 176 948 196 948 230z
+                 M411 270V112h18v158z M403 160h34v10h-34z M411 112l9-44 9 44z M1011 270V112h18v158z M1003 160h34v10h-34z M1011 112l9-44 9 44z"/>
+        <path d="M728 40a14 14 0 1 1-12-14a11 11 0 1 0 12 14z"/>
       </svg>
       <div class="wrap stage-grid">
         <div class="copy-stack" id="moments"></div>
@@ -308,23 +312,23 @@
 
   // The five prayers: the app's own adhan sky for each (lib/features/adhan/presentation/adhan_scene.dart).
   const day = [
-    { id: 'fajr', ar: 'الفجر', en: 'Fajr', shot: 'adhan_fajr', sky: ['#1B2347', '#4A3F6B', '#D9876F', '#F1C27D'], fg: '#FFFFFF', ground: 'rgba(22,20,48,.62)',
+    { id: 'fajr', ar: 'الفجر', en: 'Fajr', shot: 'home_fajr', sky: ['#1B2347', '#4A3F6B', '#D9876F', '#F1C27D'], fg: '#FFFFFF', ground: 'rgba(22,20,48,.62)',
       tAr: 'مواقيت بلدك، بدقّة', tEn: 'Your country’s times, exactly',
       pAr: 'كل دولة بطريقة جهتها الرسمية، ومصر مراجَعة على هيئة المساحة بفارق أقل من دقيقة. حدّد مدينتك أو اترك الهاتف يحددها.',
       pEn: 'Each country uses its official method, and Egypt is checked against the Survey Authority to within a minute. Pick your city or let the phone find it.' },
-    { id: 'dhuhr', ar: 'الظهر', en: 'Dhuhr', shot: 'adhan_dhuhr', sky: ['#58AEE3', '#8FCBEB', '#B9E1F3', '#F6EFE1'], fg: '#1E2B1D', ground: 'rgba(60,78,70,.32)',
+    { id: 'dhuhr', ar: 'الظهر', en: 'Dhuhr', shot: 'home_dhuhr', sky: ['#58AEE3', '#8FCBEB', '#B9E1F3', '#F6EFE1'], fg: '#1E2B1D', ground: 'rgba(60,78,70,.32)',
       tAr: 'وِردك من المصحف', tEn: 'Your wird from the mushaf',
       pAr: 'القرآن كاملًا بالرسم العثماني على صفحات مصحف المدينة، بالسور والأجزاء، مع علامات وورد يومي وختمات.',
       pEn: 'The whole Quran in the Uthmani script on Madinah mushaf pages, by surah or juz, with bookmarks, a daily goal and khatmas.' },
-    { id: 'asr', ar: 'العصر', en: 'Asr', shot: 'adhan_asr', sky: ['#F3D28A', '#F2BE75', '#F0A860', '#C9774F'], fg: '#3A1F0C', ground: 'rgba(110,52,24,.32)',
+    { id: 'asr', ar: 'العصر', en: 'Asr', shot: 'home_asr', sky: ['#F3D28A', '#F2BE75', '#F0A860', '#C9774F'], fg: '#3A1F0C', ground: 'rgba(110,52,24,.32)',
       tAr: 'أذكارك في وقتها', tEn: 'Azkar at their time',
       pAr: 'أذكار الصباح والمساء وبعد كل صلاة وقبل النوم، بسبحة ٣٣ حبة تعدّ معك.',
       pEn: 'Morning, evening, after each prayer and before sleep, with a 33-bead tasbih that counts with you.' },
-    { id: 'maghrib', ar: 'المغرب', en: 'Maghrib', shot: 'adhan_maghrib', sky: ['#2C2150', '#A8465F', '#F08A4B', '#F7C46C'], fg: '#FFFFFF', ground: 'rgba(30,16,40,.7)',
+    { id: 'maghrib', ar: 'المغرب', en: 'Maghrib', shot: 'home_maghrib', sky: ['#2C2150', '#A8465F', '#F08A4B', '#F7C46C'], fg: '#FFFFFF', ground: 'rgba(30,16,40,.7)',
       tAr: 'الأذان، حتى والتطبيق مغلق', tEn: 'The adhan, even when the app is closed',
       pAr: 'أذان المسجد النبوي كاملًا، ومشهد لكل صلاة. يحترم الوضع الصامت، ويوقف الفيديو إن كان يعمل.',
       pEn: 'The full adhan from the Prophet’s Mosque, a scene for each prayer. It respects silent mode and pauses a playing video.' },
-    { id: 'isha', ar: 'العشاء', en: 'Isha', shot: 'adhan_isha', sky: ['#060A1A', '#0D1630', '#142040', '#1F3350'], fg: '#E9EEFC', ground: 'rgba(4,7,18,.85)',
+    { id: 'isha', ar: 'العشاء', en: 'Isha', shot: 'home_isha', sky: ['#060A1A', '#0D1630', '#142040', '#1F3350'], fg: '#E9EEFC', ground: 'rgba(4,7,18,.85)',
       tAr: 'دعاء لكل حال', tEn: 'A dua for every moment',
       pAr: '١٢٢ دعاءً من القرآن والسنة الصحيحة، كل دعاء بمصدره، ودعاء لكل يوم.',
       pEn: '122 duas from the Quran and sahih hadith, each with its source, and a dua for each day.' },
