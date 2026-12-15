@@ -417,6 +417,18 @@
   addEventListener('scroll', onScroll, { passive: true });
   addEventListener('resize', onScroll);
 
+  // Narrow screens stack the words over the phone: the noon sun sits in the gap between Dhuhr's words and the phone.
+  const narrow = matchMedia('(max-width: 860px)'), arc = $('.sky-arc'), stack = $('.copy-stack'), phoneWrap = $('.phone-wrap');
+  function placeArc() {
+    if (!narrow.matches) { arc.style.top = ''; return; }
+    const top = stage.getBoundingClientRect().top;
+    const words = stack.getBoundingClientRect().top + Math.max(...[...moments.children[1].children].map(el => el.offsetTop + el.offsetHeight));
+    const apex = 20 * arc.clientWidth / 1100;               // the path's top is 20 units down the 1100-wide viewBox
+    arc.style.top = `${(words + phoneWrap.getBoundingClientRect().top) / 2 - top - apex}px`;
+  }
+  addEventListener('resize', placeArc);
+  document.fonts.ready.then(placeArc);
+
   rail.addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b) return;
     const total = dayEl.offsetHeight - innerHeight;
@@ -479,6 +491,7 @@
     });
     // The sun rises on the reading side: right in Arabic, left in English.
     $('.sky-arc').style.transform = ar ? 'scaleX(-1)' : '';
+    placeArc();
     render();
   }
   button.addEventListener('click', () => {
