@@ -41,6 +41,12 @@
   .brand img { width: 34px; height: 34px; border-radius: 9px; }
   .lang { background: rgba(255,255,255,.06); color: #fff; border: 1px solid rgba(255,255,255,.22); border-radius: 999px; padding: 6px 18px; font: inherit; font-size: 14px; cursor: pointer; transition: background .2s; }
   .lang:hover { background: rgba(255,255,255,.14); }
+  .bar-end { display: flex; align-items: center; gap: 10px; }
+  .theme { display: inline-grid; place-items: center; width: 38px; height: 38px; padding: 0; background: rgba(255,255,255,.06); color: #fff; border: 1px solid rgba(255,255,255,.22); border-radius: 50%; cursor: pointer; transition: background .2s; }
+  .theme:hover { background: rgba(255,255,255,.14); }
+  .theme svg { width: 18px; height: 18px; fill: currentColor; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
+  .theme .i-sun circle { fill: none; } .theme .i-moon { stroke: none; }
+  html[data-theme="dark"] .theme .i-moon, html:not([data-theme="dark"]) .theme .i-sun { display: none; }
 
   /* ---------- Hero ---------- */
   .hero { position: relative; min-height: 100svh; display: grid; place-items: center; text-align: center; color: #fff; overflow: hidden;
@@ -79,7 +85,7 @@
   .stage { position: sticky; top: 0; height: 100svh; overflow: hidden; color: var(--fg);
     background: linear-gradient(180deg, var(--sky-0) 0%, var(--sky-1) 38%, var(--sky-2) 72%, var(--sky-3) 100%); }
   .stage .stars { opacity: var(--night, 0); transition: opacity .2s; }
-  .sky-arc { position: absolute; inset-inline: 0; top: 14%; margin: auto; width: min(1100px, 130vw); height: auto; overflow: visible; pointer-events: none; }
+  .sky-arc { position: absolute; inset-inline-start: 3vw; top: 12%; width: min(760px, 54vw); height: auto; overflow: visible; pointer-events: none; }
   .sky-arc path { fill: none; stroke: currentColor; stroke-opacity: .25; stroke-width: 1.4; stroke-dasharray: 3 8; }
   .sky-arc .stop { fill: currentColor; fill-opacity: .35; }
   .sky-arc .sunball { fill: #FFE3A0; filter: drop-shadow(0 0 28px rgba(255, 214, 130, .95)); }
@@ -151,11 +157,10 @@
   html:not([lang="en"]) [data-en], html[lang="en"] [data-ar] { display: none !important; }
 
   /* The phone's dark mode: the app's own dark colours. */
-  @media (prefers-color-scheme: dark) {
-    :root { --cream: #14130F; --paper: #1E1C17; --ink: #EDE6D8; --heading: #F3ECDD; --muted: #A39A88; --line: #2F2C25; }
-    .film-frame { background: #24211B; }
-    .more .phone, .film-frame { box-shadow: 0 30px 70px -30px rgba(0,0,0,.8); }
-  }
+  /* Dark: the app's own dark colours; the bar button switches it, the phone's setting is the default. */
+  html[data-theme="dark"] { --cream: #14130F; --paper: #1E1C17; --ink: #EDE6D8; --heading: #F3ECDD; --muted: #A39A88; --line: #2F2C25; }
+  html[data-theme="dark"] .film-frame { background: #24211B; }
+  html[data-theme="dark"] .more .phone, html[data-theme="dark"] .film-frame { box-shadow: 0 30px 70px -30px rgba(0,0,0,.8); }
 
   @media (max-width: 860px) {
     .day { height: 520vh; }
@@ -167,7 +172,7 @@
     .moment p { font-size: 15.5px; max-width: 34ch; }
     .phone-wrap { justify-self: center; width: min(46vw, 210px, calc((100svh - 400px) * .46)); min-width: 150px; }
     .rail { display: none; }
-    .sky-arc { top: 34%; }
+    .sky-arc { inset-inline: 0; margin: auto; width: min(1100px, 130vw); top: 34%; }
     .more { grid-template-columns: 1fr; gap: 56px; }
     .film .wrap { grid-template-columns: 1fr; }
     .film-frame { width: min(290px, 100%); }
@@ -179,14 +184,17 @@
     .js .arc path { stroke-dashoffset: 0; }
   }
 </style>
-<script>document.documentElement.classList.add('js');</script>
+<script>document.documentElement.classList.add('js'); document.documentElement.dataset.theme = localStorage.getItem('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');</script>
 </head>
 <body>
 
 <header class="bar" id="bar">
   <div class="wrap">
     <a class="brand" href="#top"><img src="img/icon.png" alt="" width="34" height="34"><span>SILA · صِلَة</span></a>
-    <button class="lang" id="lang" type="button" lang="en">English</button>
+    <div class="bar-end">
+      <button class="theme" id="theme" type="button" aria-label="Light / dark · فاتح / داكن" title="Light / dark · فاتح / داكن"><svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1"/></svg></button>
+      <button class="lang" id="lang" type="button" lang="en">English</button>
+    </div>
   </div>
 </header>
 
@@ -477,6 +485,10 @@
     const next = root.lang === 'ar' ? 'en' : 'ar';
     history.replaceState(null, '', next === 'en' ? '#en' : location.pathname);
     setLang(next);
+  });
+  document.getElementById('theme').addEventListener('click', () => {
+    const t = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+    document.documentElement.dataset.theme = t; localStorage.setItem('theme', t);
   });
   const wanted = location.hash === '#en' ? 'en' : location.hash === '#ar' ? 'ar' : navigator.language.startsWith('ar') ? 'ar' : 'en';
   setLang(wanted);
