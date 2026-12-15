@@ -19,7 +19,7 @@
 
   :root {
     --night: #1B2540; --night-deep: #0F1630; --cream: #F6F0E4; --paper: #FFFBF3;
-    --ink: #24283A; --muted: #7C7462; --sage: #5E8366; --sun: #E3A83B; --line: #E4D9C3;
+    --ink: #24283A; --heading: #1B2540; --muted: #7C7462; --sage: #5E8366; --sun: #E3A83B; --line: #E4D9C3;
     --sky-0: #1B2347; --sky-1: #4A3F6B; --sky-2: #D9876F; --sky-3: #F1C27D; --fg: #fff;
     --ease: cubic-bezier(.2, .7, .1, 1);
   }
@@ -107,7 +107,7 @@
 
   /* ---------- Quiet sections ---------- */
   section.plain { padding: clamp(80px, 11vw, 140px) 0; }
-  .section-title { font-size: clamp(38px, 5vw, 58px); color: var(--night); margin: 0 0 14px; }
+  .section-title { font-size: clamp(38px, 5vw, 58px); color: var(--heading); margin: 0 0 14px; }
   .section-lead { color: var(--muted); font-size: 19px; max-width: 52ch; margin: 0; }
 
   .more { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(20px, 4vw, 56px); margin-top: 64px; }
@@ -115,7 +115,7 @@
   .more .phone { max-width: 250px; margin: 0 auto 26px; box-shadow: 0 30px 60px -28px rgba(27,37,64,.45); }
   .more .phone img { opacity: 1; transform: none; }
   .more figcaption { text-align: center; }
-  .more h3 { margin: 0 0 4px; font-size: 21px; color: var(--night); }
+  .more h3 { margin: 0 0 4px; font-size: 21px; color: var(--heading); }
   .more p { margin: 0 auto; color: var(--muted); max-width: 30ch; }
 
   .film { background: var(--paper); border-block: 1px solid var(--line); }
@@ -127,7 +127,7 @@
   .facts { list-style: none; padding: 0; margin: 34px 0 0; display: grid; gap: 0; }
   .facts li { display: flex; gap: 14px; align-items: baseline; padding: 14px 0; border-top: 1px solid var(--line); font-size: 18px; }
   .facts li:last-child { border-bottom: 1px solid var(--line); }
-  .facts b { color: var(--night); min-width: 4.5ch; font-size: 22px; font-family: Amiri, serif; font-weight: 400; }
+  .facts b { color: var(--heading); min-width: 4.5ch; font-size: 22px; font-family: Amiri, serif; font-weight: 400; }
 
   .vow { position: relative; overflow: hidden; color: #fff; text-align: center; background: radial-gradient(90% 70% at 50% 0%, #26315A, var(--night-deep)); }
   .vow .wrap { position: relative; z-index: 1; }
@@ -149,6 +149,13 @@
 
   /* Language: each block exists in both; hide the other one. */
   html:not([lang="en"]) [data-en], html[lang="en"] [data-ar] { display: none !important; }
+
+  /* The phone's dark mode: the app's own dark colours. */
+  @media (prefers-color-scheme: dark) {
+    :root { --cream: #14130F; --paper: #1E1C17; --ink: #EDE6D8; --heading: #F3ECDD; --muted: #A39A88; --line: #2F2C25; }
+    .film-frame { background: #24211B; }
+    .more .phone, .film-frame { box-shadow: 0 30px 70px -30px rgba(0,0,0,.8); }
+  }
 
   @media (max-width: 860px) {
     .day { height: 520vh; }
@@ -334,7 +341,7 @@
       pEn: '122 duas from the Quran and sahih hadith, each with its source, and a dua for each day.' },
   ];
   // Where each prayer sits on the sun's arc (0 = horizon at the start, 1 = horizon at the end).
-  const sunAt = [0.06, 0.5, 0.7, 0.95, 1.1];
+  const sunAt = [-0.1, 0.5, 0.7, 0.95, 1.1];
 
   const $ = (s, el = document) => el.querySelector(s);
   const moments = $('#moments'), screens = $('#screens'), rail = $('#rail'), stopsG = $('#stops');
@@ -350,7 +357,7 @@
       </div>`);
     screens.insertAdjacentHTML('beforeend', `<img data-i="${i}" data-shot="${d.shot}" width="464" height="1010" alt="">`);
     rail.insertAdjacentHTML('beforeend', `<li><button type="button" data-i="${i}"><span data-ar>${d.ar}</span><span data-en>${d.en}</span></button></li>`);
-    const p = path.getPointAtLength(Math.min(sunAt[i], 1) * len);
+    const p = path.getPointAtLength(Math.min(Math.max(sunAt[i], 0), 1) * len);
     stopsG.insertAdjacentHTML('beforeend', `<circle class="stop" r="6" cx="${p.x}" cy="${p.y}"/>`);
   });
 
@@ -384,9 +391,10 @@
     stage.style.setProperty('--fg', mix(a.fg, b.fg, t));
     stage.style.setProperty('--ground', t < .5 ? a.ground : b.ground);
     const s = sunAt[i] + (sunAt[i + 1] - sunAt[i]) * t;
-    const pt = path.getPointAtLength(Math.min(s, 1) * len);
-    sun.setAttribute('cx', pt.x); sun.setAttribute('cy', pt.y + Math.max(s - 1, 0) * 900);
-    sun.style.opacity = s > 1 ? Math.max(0, 1 - (s - 1) * 10) : 1;
+    const pt = path.getPointAtLength(Math.min(Math.max(s, 0), 1) * len);
+    const below = s > 1 ? s - 1 : s < 0 ? -s : 0;           // under the horizon at Fajr and Isha
+    sun.setAttribute('cx', pt.x); sun.setAttribute('cy', pt.y + below * 900);
+    sun.style.opacity = Math.max(0, 1 - below * 10);
     const night = i === 3 ? t : i > 3 ? 1 : (i === 0 ? 1 - Math.min(local * 2, 1) : 0);
     stage.style.setProperty('--night', night.toFixed(3));
     moon.setAttribute('opacity', (i === 3 ? t : 0).toFixed(3));
