@@ -61,7 +61,10 @@
   .hero .lead { font-size: clamp(21px, 2.6vw, 28px); margin: 6px auto 10px; max-width: 26ch; }
   .hero .sub { color: rgba(255,255,255,.68); margin: 0 auto 34px; max-width: 48ch; font-size: 17px; }
   .soon { color: #fff; text-decoration: none; transition: background .2s; display: inline-flex; align-items: center; gap: 14px; text-align: start; background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.16); border-radius: 16px; padding: 12px 20px 12px 22px; }
-  .soon:hover { background: rgba(255,255,255,.14); }
+  a.soon:hover { background: rgba(255,255,255,.14); }
+  .stores { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-bottom: 36px; }
+  .stores > * { min-width: 210px; }
+  .soon.later { opacity: .6; cursor: default; }
   .soon svg { width: 26px; height: 26px; flex: none; }
   .soon b { display: block; font-size: 16px; }
   .soon span { color: rgba(255,255,255,.6); font-size: 14px; }
@@ -214,11 +217,16 @@
       <p class="lead rise d2" data-en>Your prayers, Quran and azkar, in one calm app</p>
       <p class="sub rise d3" data-ar>مواقيت دقيقة وأذان حتى والتطبيق مغلق، والمصحف كاملًا، والأذكار والأدعية. يعمل بلا إنترنت، بلا حساب ولا إعلانات.</p>
       <p class="sub rise d3" data-en>Accurate prayer times and an adhan even when the app is closed, the full Quran, azkar and duas. Works offline, with no account and no ads.</p>
-      <a class="soon rise d4" href="https://play.google.com/store/apps/details?id=com.ahmedkamel.sila">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M4.2 2.6c-.3.2-.4.6-.4 1v16.8c0 .4.1.8.4 1L13.4 12zm10.3 8.3 2.6-2.6L6.6 2.2l-.2-.1zm0 2.2-8.1 8.8.2-.1 10.5-6.1zm3.9-3.9-3 1.7 2.8 1.3 3-1.7c.8-.5.8-1.3 0-1.8z"/></svg>
-        <div><b data-ar>حمّله من Google Play</b><b data-en>Get it on Google Play</b>
-          <span data-ar>وقريبًا على App Store</span><span data-en>and soon on the App Store</span></div>
-      </a>
+      <div class="stores rise d4">
+        <a class="soon" href="https://play.google.com/store/apps/details?id=com.ahmedkamel.sila">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M4.2 2.6c-.3.2-.4.6-.4 1v16.8c0 .4.1.8.4 1L13.4 12zm10.3 8.3 2.6-2.6L6.6 2.2l-.2-.1zm0 2.2-8.1 8.8.2-.1 10.5-6.1zm3.9-3.9-3 1.7 2.8 1.3 3-1.7c.8-.5.8-1.3 0-1.8z"/></svg>
+          <div><span data-ar>حمّله من</span><span data-en>Get it on</span><b>Google Play</b></div>
+        </a>
+        <div class="soon later">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg>
+          <div><span data-ar>قريبًا على</span><span data-en>Coming soon to the</span><b>App Store</b></div>
+        </div>
+      </div>
     </div>
     <a class="cue" href="#day"><span data-ar>يومك في خمس صلوات</span><span data-en>Your day in five prayers</span><i></i></a>
   </div>
